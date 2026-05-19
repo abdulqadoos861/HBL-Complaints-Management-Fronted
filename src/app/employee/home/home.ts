@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, Output, EventEmitter, OnInit, ChangeDetectorRef } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { HttpClient } from '@angular/common/http';
 
 @Component({
   selector: 'app-employee-home',
@@ -26,35 +27,20 @@ import { CommonModule } from '@angular/common';
             </div>
           </div>
           
-          <!-- Quick Stats Grid -->
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mt-12">
-            <div class="bg-white/10 backdrop-blur-lg rounded-[2rem] p-8 border border-white/10 hover:bg-white/20 transition-all cursor-default group">
-              <div class="w-10 h-10 bg-[#ffc107] rounded-xl flex items-center justify-center text-gray-900 mb-4 shadow-lg group-hover:scale-110 transition-transform">
-                <i class="fas fa-tasks text-xs"></i>
+          <!-- Single Highly Reliable Active Stats Grid -->
+          <div class="mt-12 max-w-md">
+            <div class="bg-white/10 backdrop-blur-lg rounded-[2.5rem] p-8 border border-white/10 hover:bg-white/20 transition-all cursor-default group flex items-center gap-6">
+              <div class="w-16 h-16 bg-[#ffc107] rounded-2xl flex items-center justify-center text-gray-900 shadow-lg group-hover:scale-110 transition-transform">
+                <i class="fas fa-tasks text-2xl"></i>
               </div>
-              <p class="text-[10px] font-black uppercase tracking-widest mb-1 text-white/60">Active Cases</p>
-              <h3 class="text-3xl font-black">12</h3>
-            </div>
-            <div class="bg-white/10 backdrop-blur-lg rounded-[2rem] p-8 border border-white/10 hover:bg-white/20 transition-all cursor-default group">
-              <div class="w-10 h-10 bg-emerald-400 rounded-xl flex items-center justify-center text-gray-900 mb-4 shadow-lg group-hover:scale-110 transition-transform">
-                <i class="fas fa-check-circle text-xs"></i>
+              <div>
+                <p class="text-[11px] font-black uppercase tracking-widest mb-1 text-white/60">Active Assigned Cases</p>
+                <h3 class="text-4xl font-black">
+                  <span *ngIf="!isLoading">{{ activeCount }}</span>
+                  <span *ngIf="isLoading" class="text-2xl animate-pulse">...</span>
+                </h3>
+                <p class="text-[11px] text-white/40 mt-1 font-bold">Complaints awaiting your resolution</p>
               </div>
-              <p class="text-[10px] font-black uppercase tracking-widest mb-1 text-white/60">Resolved</p>
-              <h3 class="text-3xl font-black">48</h3>
-            </div>
-            <div class="bg-white/10 backdrop-blur-lg rounded-[2rem] p-8 border border-white/10 hover:bg-white/20 transition-all cursor-default group">
-              <div class="w-10 h-10 bg-sky-400 rounded-xl flex items-center justify-center text-gray-900 mb-4 shadow-lg group-hover:scale-110 transition-transform">
-                <i class="fas fa-bolt text-xs"></i>
-              </div>
-              <p class="text-[10px] font-black uppercase tracking-widest mb-1 text-white/60">SLA Success</p>
-              <h3 class="text-3xl font-black">94%</h3>
-            </div>
-            <div class="bg-white/10 backdrop-blur-lg rounded-[2rem] p-8 border border-white/10 hover:bg-white/20 transition-all cursor-default group">
-              <div class="w-10 h-10 bg-purple-400 rounded-xl flex items-center justify-center text-gray-900 mb-4 shadow-lg group-hover:scale-110 transition-transform">
-                <i class="fas fa-clock text-xs"></i>
-              </div>
-              <p class="text-[10px] font-black uppercase tracking-widest mb-1 text-white/60">Avg Response</p>
-              <h3 class="text-3xl font-black">1.8h</h3>
             </div>
           </div>
         </div>
@@ -71,7 +57,7 @@ import { CommonModule } from '@angular/common';
           </div>
           
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <button class="flex items-center gap-6 p-6 bg-gray-50 hover:bg-[#008269]/10 rounded-[2rem] transition-all group border-2 border-transparent hover:border-[#008269]/20 text-left">
+            <button (click)="goToComplaints()" class="flex items-center gap-6 p-6 bg-gray-50 hover:bg-[#008269]/10 rounded-[2rem] transition-all group border-2 border-transparent hover:border-[#008269]/20 text-left">
               <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-[#008269] shadow-sm group-hover:bg-[#008269] group-hover:text-white transition-all">
                 <i class="fas fa-list-check text-xl"></i>
               </div>
@@ -81,7 +67,7 @@ import { CommonModule } from '@angular/common';
               </div>
             </button>
 
-            <button class="flex items-center gap-6 p-6 bg-gray-50 hover:bg-[#008269]/10 rounded-[2rem] transition-all group border-2 border-transparent hover:border-[#008269]/20 text-left">
+            <button class="flex items-center gap-6 p-6 bg-gray-50 hover:bg-[#008269]/10 rounded-[2rem] transition-all group border-2 border-transparent hover:border-[#008269]/20 text-left cursor-default">
               <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-[#008269] shadow-sm group-hover:bg-[#008269] group-hover:text-white transition-all">
                 <i class="fas fa-file-shield text-xl"></i>
               </div>
@@ -91,7 +77,7 @@ import { CommonModule } from '@angular/common';
               </div>
             </button>
 
-            <button class="flex items-center gap-6 p-6 bg-gray-50 hover:bg-[#008269]/10 rounded-[2rem] transition-all group border-2 border-transparent hover:border-[#008269]/20 text-left">
+            <button class="flex items-center gap-6 p-6 bg-gray-50 hover:bg-[#008269]/10 rounded-[2rem] transition-all group border-2 border-transparent hover:border-[#008269]/20 text-left cursor-default">
               <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-[#008269] shadow-sm group-hover:bg-[#008269] group-hover:text-white transition-all">
                 <i class="fas fa-chart-line text-xl"></i>
               </div>
@@ -101,7 +87,7 @@ import { CommonModule } from '@angular/common';
               </div>
             </button>
 
-            <button class="flex items-center gap-6 p-6 bg-gray-50 hover:bg-[#008269]/10 rounded-[2rem] transition-all group border-2 border-transparent hover:border-[#008269]/20 text-left">
+            <button class="flex items-center gap-6 p-6 bg-gray-50 hover:bg-[#008269]/10 rounded-[2rem] transition-all group border-2 border-transparent hover:border-[#008269]/20 text-left cursor-default">
               <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-[#008269] shadow-sm group-hover:bg-[#008269] group-hover:text-white transition-all">
                 <i class="fas fa-user-gear text-xl"></i>
               </div>
@@ -126,8 +112,46 @@ import { CommonModule } from '@angular/common';
         </div>
       </div>
     </div>
-  `
+  `,
 })
-export class EmployeeHomeComponent {
+export class EmployeeHomeComponent implements OnInit {
+  @Output() viewChanged = new EventEmitter<'complaints'>();
   today = new Date();
+
+  activeCount: number = 0;
+  isLoading: boolean = true;
+
+  constructor(private http: HttpClient, private cdr: ChangeDetectorRef) {}
+
+  ngOnInit() {
+    this.fetchLiveStats();
+  }
+
+  fetchLiveStats() {
+    this.isLoading = true;
+    this.http.get<any[]>('http://localhost:3000/api/complaints', { withCredentials: true }).subscribe({
+      next: (complaints) => {
+        let active = 0;
+        (complaints || []).forEach(c => {
+          const step = c.currentStep?.toLowerCase();
+          if (step !== 'closed' && step !== 'reject') {
+            active++;
+          }
+        });
+        this.activeCount = active;
+        this.isLoading = false;
+        this.cdr.detectChanges();
+      },
+      error: (err) => {
+        console.error('Failed to load employee live stats:', err);
+        this.activeCount = 0;
+        this.isLoading = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  goToComplaints() {
+    this.viewChanged.emit('complaints');
+  }
 }

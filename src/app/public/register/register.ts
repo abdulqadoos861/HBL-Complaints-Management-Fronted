@@ -79,10 +79,21 @@ export class PublicRegisterComponent implements OnInit {
   getFilteredDynamicFields() {
     let fields = this.dynamicFields;
     if (this.complaint.category) {
-      fields = fields.filter(f => !f.categoryName || f.categoryName === this.complaint.category);
+      fields = fields.filter(f => !f.categories || f.categories.length === 0 || f.categories.includes(this.complaint.category));
     }
     const coreFields = ['subject', 'description'];
     return fields.filter(f => !coreFields.includes((f.label || f.name || '').toLowerCase().trim()));
+  }
+
+  onCheckboxChange(event: any, fieldName: string, option: string) {
+    if (!this.dynamicData[fieldName]) {
+      this.dynamicData[fieldName] = [];
+    }
+    if (event.target.checked) {
+      this.dynamicData[fieldName].push(option);
+    } else {
+      this.dynamicData[fieldName] = this.dynamicData[fieldName].filter((val: string) => val !== option);
+    }
   }
 
   onFileChange(event: any) {

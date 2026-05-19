@@ -143,5 +143,6 @@ export class AddEmployeeComponent implements OnInit {
       password: '',
     };
     this.generateCredentials();
+    this.cdr.detectChanges();
   }
 }

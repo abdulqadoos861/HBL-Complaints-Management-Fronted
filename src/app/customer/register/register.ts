@@ -116,7 +116,7 @@ export class RegisterComplaintComponent implements OnInit {
     
     // Filter by category if selected
     if (this.complaint.category) {
-      fields = fields.filter(f => !f.categoryName || f.categoryName.trim() === '' || f.categoryName === this.complaint.category);
+      fields = fields.filter(f => !f.categories || f.categories.length === 0 || f.categories.includes(this.complaint.category));
     }
 
     // Filter out fields that clash with static core fields to avoid duplication
@@ -125,6 +125,17 @@ export class RegisterComplaintComponent implements OnInit {
       const label = (f.label || f.name || '').toLowerCase().trim();
       return !coreFields.includes(label);
     });
+  }
+
+  onCheckboxChange(event: any, fieldName: string, option: string) {
+    if (!this.dynamicData[fieldName]) {
+      this.dynamicData[fieldName] = [];
+    }
+    if (event.target.checked) {
+      this.dynamicData[fieldName].push(option);
+    } else {
+      this.dynamicData[fieldName] = this.dynamicData[fieldName].filter((val: string) => val !== option);
+    }
   }
 
   onFileChange(event: any) {
@@ -158,9 +169,9 @@ export class RegisterComplaintComponent implements OnInit {
       }
 
       // CNIC Validation
-      const cnicRegex = /^(\d{5}-\d{7}-\d{1})|(\d{13})$/;
+      const cnicRegex = /^\d{13}$/;
       if (!cnicRegex.test(this.complaint.cnic)) {
-        this.errorMessage = 'CNIC must be 13 digits (e.g., 42XXX-XXXXXXX-X).';
+        this.errorMessage = 'CNIC must be a single 13-digit sequence without dashes (e.g., 4210112345671).';
         this.isLoading = false;
         return;
       }

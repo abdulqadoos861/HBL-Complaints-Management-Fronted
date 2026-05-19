@@ -86,8 +86,19 @@ export class RegisterComplaintComponent implements OnInit {
   getFilteredDynamicFields() {
     if (!this.complaint.category) return this.dynamicFields;
     return this.dynamicFields.filter(f =>
-      !f.categoryName || f.categoryName.trim() === '' || f.categoryName === this.complaint.category
+      !f.categories || f.categories.length === 0 || f.categories.includes(this.complaint.category)
     );
+  }
+
+  onCheckboxChange(event: any, fieldName: string, option: string) {
+    if (!this.dynamicData[fieldName]) {
+      this.dynamicData[fieldName] = [];
+    }
+    if (event.target.checked) {
+      this.dynamicData[fieldName].push(option);
+    } else {
+      this.dynamicData[fieldName] = this.dynamicData[fieldName].filter((val: string) => val !== option);
+    }
   }
 
   onFileChange(event: any) {

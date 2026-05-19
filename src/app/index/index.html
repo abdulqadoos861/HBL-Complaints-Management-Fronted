@@ -1,17 +1,19 @@
 <!-- Navbar -->
-<nav class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-md shadow-sm z-50 py-4 transition-all duration-300">
+<nav class="fixed top-0 left-0 w-full glass-premium shadow-md z-50 py-4 transition-all duration-300 border-b border-white/20">
   <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
-    <div class="logo flex items-center gap-2">
-      <img src="/favicon.png" class="h-8" alt="HBL Logo">
-      <span class="text-2xl font-bold text-hbl-dark">HBL <span class="text-hbl-gold">Complaints</span></span>
+    <div class="logo flex items-center gap-3 group cursor-pointer">
+      <div class="h-10 w-10 bg-gradient-premium rounded-xl flex items-center justify-center shadow-lg transform group-hover:rotate-12 transition-all duration-300">
+        <img src="/favicon.png" class="h-6 w-6 object-contain" alt="HBL Logo">
+      </div>
+      <span class="text-2xl font-black text-hbl-dark tracking-tight">HBL <span class="text-gradient-gold">Complaints</span></span>
     </div>
     <ul class="hidden md:flex space-x-8 items-center m-0 p-0">
-      <li><a href="#home" class="text-gray-700 font-medium hover:text-hbl-green transition-colors">Home</a></li>
-      <li><a href="#about" class="text-gray-700 font-medium hover:text-hbl-green transition-colors">About Us</a></li>
-      <li><a href="#contact" class="text-gray-700 font-medium hover:text-hbl-green transition-colors">Contact Us</a></li>
+      <li><a href="#home" class="text-gray-700 font-semibold hover:text-hbl-green transition-all duration-200 relative after:content-[''] after:absolute after:left-0 after:bottom-[-4px] after:w-0 after:h-[2px] after:bg-hbl-green hover:after:w-full after:transition-all after:duration-300">Home</a></li>
+      <li><a href="#about" class="text-gray-700 font-semibold hover:text-hbl-green transition-all duration-200 relative after:content-[''] after:absolute after:left-0 after:bottom-[-4px] after:w-0 after:h-[2px] after:bg-hbl-green hover:after:w-full after:transition-all after:duration-300">About Us</a></li>
+      <li><a href="#contact" class="text-gray-700 font-semibold hover:text-hbl-green transition-all duration-200 relative after:content-[''] after:absolute after:left-0 after:bottom-[-4px] after:w-0 after:h-[2px] after:bg-hbl-green hover:after:w-full after:transition-all after:duration-300">Contact Us</a></li>
       <li>
-        <a routerLink="/login" class="bg-hbl-green hover:bg-hbl-dark text-white px-6 py-2 rounded-lg font-semibold transition-all duration-300 shadow-md hover:shadow-lg hover:-translate-y-0.5">
-          Login
+        <a href="/login" class="bg-gradient-premium hover:shadow-[0_8px_25px_-5px_rgba(0,130,105,0.4)] text-white px-7 py-2.5 rounded-xl font-bold transition-all duration-300 transform hover:-translate-y-0.5 shadow-md">
+          Login Portal
         </a>
       </li>
     </ul>
@@ -19,57 +21,121 @@
 </nav>
 
 <!-- Home / Hero Section -->
-<section id="home" class="min-h-screen flex items-center justify-center pt-20 px-6 bg-gradient-to-br from-gray-50 to-white relative overflow-hidden">
-  <!-- Decorative Background Pattern -->
-  <div class="absolute inset-0 opacity-5 pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cg fill=\'none\' fill-rule=\'evenodd\'%3E%3Cg fill=\'%2300826b\' fill-opacity=\'1\'%3E%3Cpath d=\'M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z\'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E');"></div>
+<section id="home" class="min-h-screen flex items-center justify-center pt-32 pb-20 px-6 bg-gradient-to-br from-gray-50 via-white to-teal-50/30 relative overflow-hidden">
+  <!-- Glowing Background Orbs -->
+  <div class="absolute top-[10%] right-[-5%] w-[450px] h-[450px] bg-gradient-to-br from-hbl-green/20 to-transparent rounded-full filter blur-[80px] pointer-events-none animate-float-slow"></div>
+  <div class="absolute bottom-[-10%] left-[-5%] w-[500px] h-[500px] bg-gradient-to-tr from-hbl-gold/10 to-transparent rounded-full filter blur-[100px] pointer-events-none animate-pulse-soft"></div>
+
+  <!-- Decorative Background Grid Pattern -->
+  <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg width=\'80\' height=\'80\' viewBox=\'0 0 80 80\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M80 0H0v80h80V0zM1 79V1h78v78H1z\' fill=\'%2300826b\' fill-rule=\'evenodd\'/%3E%3C/svg%3E');"></div>
   
-  <div class="max-w-4xl text-center z-10 animate-[fadeIn_1s_ease-out]">
-    <h1 class="text-5xl md:text-6xl font-extrabold text-gray-900 mb-6 leading-tight bg-clip-text text-transparent bg-gradient-to-r from-hbl-green to-hbl-gold">
-      We're Here to Listen,<br/> We're Here to Help.
-    </h1>
-    <p class="text-xl text-gray-600 mb-10 max-w-2xl mx-auto leading-relaxed">
-      Experience seamless complaint resolution with our advanced management system. Fast, reliable, and transparent.
-    </p>
-    <div class="flex flex-col sm:flex-row gap-4 justify-center">
-      <a routerLink="/register-complaint" class="bg-[#008269] hover:bg-[#005a4b] text-white px-8 py-4 rounded-xl text-lg font-bold transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-1 flex items-center gap-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
-        Register a Complaint
-      </a>
-      <a routerLink="/track-complaint" class="bg-white text-hbl-green border-2 border-hbl-green hover:bg-teal-50 px-8 py-4 rounded-xl text-lg font-bold transition-all duration-300 hover:-translate-y-1 flex items-center gap-3">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
-        Track Complaint
-      </a>
+  <div class="max-w-7xl mx-auto w-full grid lg:grid-cols-12 gap-12 items-center z-10">
+    <div class="lg:col-span-7 text-left space-y-8 animate-[fadeIn_1s_ease-out]">
+      <div class="inline-flex items-center gap-2 bg-hbl-green/10 border border-hbl-green/20 px-4 py-2 rounded-full text-hbl-green font-bold text-xs uppercase tracking-widest">
+        <span class="w-2.5 h-2.5 bg-hbl-green rounded-full animate-ping"></span>
+        HBL Digital Care Support
+      </div>
+      
+      <h1 class="text-5xl md:text-6xl font-black text-gray-900 leading-tight">
+        We're Here to <span class="text-gradient-gold">Listen</span>,<br/>
+        We're Here to <span class="text-hbl-green">Help</span>.
+      </h1>
+      
+      <p class="text-xl text-gray-600 max-w-xl leading-relaxed">
+        Experience seamless and transparent complaint resolution. Register your issues directly online and track progress in real-time, backed by our dedicated expert team.
+      </p>
+      
+      <div class="flex flex-col sm:flex-row gap-5">
+        <a routerLink="/register-complaint" class="bg-gradient-premium hover:shadow-[0_10px_30px_-5px_rgba(0,130,105,0.4)] text-white px-8 py-4 rounded-2xl text-lg font-black transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-3">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+          Register a Complaint
+        </a>
+        <a routerLink="/track-complaint" class="bg-white text-hbl-green border-2 border-hbl-green/20 hover:border-hbl-green hover:bg-teal-50/50 px-8 py-4 rounded-2xl text-lg font-black transition-all duration-300 transform hover:-translate-y-1 flex items-center justify-center gap-3 shadow-sm hover:shadow">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+          Track Progress
+        </a>
+      </div>
+      
+      <p class="text-sm text-gray-500 flex items-center gap-2">
+        <svg class="w-4 h-4 text-hbl-gold" fill="currentColor" viewBox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path></svg>
+        No registration required to quickly submit or track your concern.
+      </p>
     </div>
-    <p class="mt-6 text-sm text-gray-500">No login required &mdash; submit or track instantly.</p>
+
+    <!-- Interactive Statistics Display on Right -->
+    <div class="lg:col-span-5 relative animate-float-slow">
+      <div class="bg-white/80 backdrop-blur-xl border border-white/60 p-10 rounded-[3rem] shadow-2xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 h-40 w-40 bg-gradient-to-bl from-hbl-green/10 to-transparent rounded-bl-[10rem]"></div>
+        
+        <h4 class="text-sm font-black text-hbl-green uppercase tracking-widest mb-8">Performance Dashboard</h4>
+        
+        <div class="space-y-8">
+          <div class="flex items-center gap-6">
+            <div class="w-16 h-16 bg-[#008269]/10 rounded-2xl flex items-center justify-center text-3xl">🚀</div>
+            <div>
+              <div class="text-3xl font-black text-gray-900">99.4%</div>
+              <p class="text-sm text-gray-500 font-medium">Customer Resolution Success</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-6">
+            <div class="w-16 h-16 bg-hbl-gold/10 rounded-2xl flex items-center justify-center text-3xl">⚡</div>
+            <div>
+              <div class="text-3xl font-black text-gray-900">&lt; 24 Hrs</div>
+              <p class="text-sm text-gray-500 font-medium">Average Response Window</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-6">
+            <div class="w-16 h-16 bg-[#005a4b]/10 rounded-2xl flex items-center justify-center text-3xl">🤝</div>
+            <div>
+              <div class="text-3xl font-black text-gray-900">100%</div>
+              <p class="text-sm text-gray-500 font-medium">Secure & Confidential Channels</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
 <!-- Quick Actions Section -->
-<section class="py-16 px-6 bg-white border-b border-gray-100">
-  <div class="max-w-5xl mx-auto">
-    <div class="grid md:grid-cols-2 gap-8">
+<section class="py-24 px-6 bg-white border-b border-gray-100 relative">
+  <div class="max-w-7xl mx-auto">
+    <div class="text-center mb-16">
+      <h2 class="text-4xl font-extrabold text-gray-900">Instant Access Channels</h2>
+      <p class="text-lg text-gray-500 mt-3 max-w-xl mx-auto">Choose an action below to quickly file a complaint or view its resolution history.</p>
+    </div>
+    
+    <div class="grid md:grid-cols-2 gap-10">
       <!-- Register Card -->
-      <a routerLink="/register-complaint" class="group block bg-gradient-to-br from-[#008269] to-[#005a4b] rounded-3xl p-10 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
-        <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-white/30 transition-colors">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+      <a routerLink="/register-complaint" class="group block bg-gradient-to-br from-[#008269] to-[#005a4b] rounded-[2.5rem] p-12 text-white shadow-xl hover:shadow-[0_20px_50px_rgba(0,130,105,0.3)] transition-all duration-500 hover:-translate-y-3 relative overflow-hidden">
+        <div class="absolute right-[-20px] bottom-[-20px] opacity-10 transform scale-150 group-hover:rotate-12 transition-all duration-500">
+          <svg class="w-48 h-48" fill="currentColor" viewBox="0 0 20 20"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"></path></svg>
         </div>
-        <h3 class="text-2xl font-black mb-3">Register a Complaint</h3>
-        <p class="text-white/80 font-medium leading-relaxed mb-6">Fill out a quick form with your details and describe your issue. No account needed.</p>
-        <span class="inline-flex items-center gap-2 font-black text-sm bg-white/20 px-5 py-2.5 rounded-xl group-hover:bg-white/30 transition-colors">
-          Start Now
+        <div class="w-20 h-20 bg-white/10 backdrop-blur-md rounded-3xl flex items-center justify-center mb-8 group-hover:bg-white/20 transition-all duration-300">
+          <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
+        </div>
+        <h3 class="text-3xl font-black mb-4">Register a Complaint</h3>
+        <p class="text-white/80 font-medium leading-relaxed mb-8 max-w-md">Provide transaction details, accounts, or service issues directly through our guided, dynamic smart forms.</p>
+        <span class="inline-flex items-center gap-3 font-bold text-sm bg-white text-hbl-green px-6 py-3.5 rounded-2xl group-hover:bg-hbl-gold group-hover:text-white transition-all duration-300 shadow-md">
+          Start Submission
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
         </span>
       </a>
 
       <!-- Track Card -->
-      <a routerLink="/track-complaint" class="group block bg-gradient-to-br from-hbl-green to-hbl-dark rounded-3xl p-10 text-white shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
-        <div class="w-16 h-16 bg-white/20 rounded-2xl flex items-center justify-center mb-6 group-hover:bg-white/30 transition-colors">
-          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+      <a routerLink="/track-complaint" class="group block bg-gradient-to-br from-gray-900 via-[#00362c] to-[#005a4b] rounded-[2.5rem] p-12 text-white shadow-xl hover:shadow-[0_20px_50px_rgba(0,54,44,0.4)] transition-all duration-500 hover:-translate-y-3 relative overflow-hidden">
+        <div class="absolute right-[-20px] bottom-[-20px] opacity-10 transform scale-150 group-hover:rotate-12 transition-all duration-500">
+          <svg class="w-48 h-48" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"></path></svg>
         </div>
-        <h3 class="text-2xl font-black mb-3">Track Your Complaint</h3>
-        <p class="text-white/80 font-medium leading-relaxed mb-6">Enter your tracking number to see the real-time status and full resolution history.</p>
-        <span class="inline-flex items-center gap-2 font-black text-sm bg-white/20 px-5 py-2.5 rounded-xl group-hover:bg-white/30 transition-colors">
-          Track Now
+        <div class="w-20 h-20 bg-white/10 backdrop-blur-md rounded-3xl flex items-center justify-center mb-8 group-hover:bg-white/20 transition-all duration-300">
+          <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+        </div>
+        <h3 class="text-3xl font-black mb-4">Track Status</h3>
+        <p class="text-white/80 font-medium leading-relaxed mb-8 max-w-md">Input your HBL Tracking ID to instantly verify the progress status and resolution remarks of your concern.</p>
+        <span class="inline-flex items-center gap-3 font-bold text-sm bg-white text-gray-900 px-6 py-3.5 rounded-2xl group-hover:bg-hbl-green group-hover:text-white transition-all duration-300 shadow-md">
+          Track Progress
           <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
         </span>
       </a>
@@ -78,92 +144,125 @@
 </section>
 
 <!-- About Us Section -->
-<section id="about" class="py-24 px-6 bg-white">
+<section id="about" class="py-28 px-6 bg-white relative">
   <div class="max-w-7xl mx-auto">
-    <h2 class="text-4xl font-bold text-gray-900 text-center mb-16">About Us</h2>
-    <div class="grid md:grid-cols-2 gap-12 items-center">
-      <div>
-        <h3 class="text-3xl font-semibold text-hbl-green mb-6">Our Mission</h3>
-        <p class="text-lg text-gray-600 leading-relaxed mb-8">
-          At HBL Complaints Management, our mission is to bridge the gap between users and solutions. We strive to provide an intuitive platform where every voice is heard and every issue is addressed promptly and effectively. Our team is dedicated to continuous improvement and customer satisfaction.
+    <div class="grid lg:grid-cols-12 gap-16 items-center">
+      <div class="lg:col-span-7 space-y-8">
+        <div class="inline-block bg-hbl-gold/10 border border-hbl-gold/20 text-[#a37a1a] px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest">
+          Who We Are
+        </div>
+        <h2 class="text-4xl font-extrabold text-gray-900">Dedicated To Enhancing Your Banking Journey</h2>
+        <p class="text-lg text-gray-600 leading-relaxed">
+          At HBL Complaints Management, our priority is your absolute satisfaction. We strive to provide an advanced, transparent platform where every customer voice is valued, and issues are addressed with high efficiency.
         </p>
-        <ul class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <li class="flex items-center text-gray-800 font-medium text-lg">
-            <svg class="w-6 h-6 text-teal-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            24/7 Support
-          </li>
-          <li class="flex items-center text-gray-800 font-medium text-lg">
-            <svg class="w-6 h-6 text-teal-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            Transparent Process
-          </li>
-          <li class="flex items-center text-gray-800 font-medium text-lg">
-            <svg class="w-6 h-6 text-teal-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            Real-time Tracking
-          </li>
-          <li class="flex items-center text-gray-800 font-medium text-lg">
-            <svg class="w-6 h-6 text-teal-600 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
-            Expert Teams
-          </li>
-        </ul>
+        <div class="grid sm:grid-cols-2 gap-6">
+          <div class="flex items-start gap-4">
+            <span class="p-3 bg-[#008269]/10 rounded-xl text-hbl-green text-xl font-bold">✓</span>
+            <div>
+              <h4 class="font-bold text-gray-900 text-lg">24/7 Action Desk</h4>
+              <p class="text-sm text-gray-500">Uninterrupted receipt & routing of customer tickets.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <span class="p-3 bg-[#008269]/10 rounded-xl text-hbl-green text-xl font-bold">✓</span>
+            <div>
+              <h4 class="font-bold text-gray-900 text-lg">Full Transparency</h4>
+              <p class="text-sm text-gray-500">Live updates at each milestone of the lifecycle.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <span class="p-3 bg-[#008269]/10 rounded-xl text-hbl-green text-xl font-bold">✓</span>
+            <div>
+              <h4 class="font-bold text-gray-900 text-lg">Prompt Action Window</h4>
+              <p class="text-sm text-gray-500">Dedicated employee queues for quick resolution.</p>
+            </div>
+          </div>
+          <div class="flex items-start gap-4">
+            <span class="p-3 bg-[#008269]/10 rounded-xl text-hbl-green text-xl font-bold">✓</span>
+            <div>
+              <h4 class="font-bold text-gray-900 text-lg">Pakistan-wide Service</h4>
+              <p class="text-sm text-gray-500">Full localization for easy verification.</p>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="h-96 rounded-2xl bg-gradient-to-br from-teal-600 to-hbl-gold shadow-2xl flex items-center justify-center p-8 text-center transform transition duration-500 hover:scale-105">
-        <span class="text-3xl font-bold text-white tracking-wide">Dedicated to Excellence</span>
+      
+      <div class="lg:col-span-5 h-[450px] rounded-[3rem] bg-gradient-premium shadow-2xl flex flex-col justify-between p-12 text-left relative overflow-hidden transform hover:scale-[1.02] transition-all duration-500">
+        <!-- Abstract shape inside block -->
+        <div class="absolute right-[-40px] top-[-40px] h-60 w-60 bg-white/5 rounded-full blur-xl pointer-events-none"></div>
+        
+        <span class="text-white/40 font-bold text-sm tracking-widest uppercase">HBL Trust Shield</span>
+        <div class="space-y-4">
+          <h3 class="text-4xl font-black text-white leading-tight">Securing Your Relationship.</h3>
+          <p class="text-white/80 font-medium text-sm leading-relaxed">
+            Every submission is encrypted. HBL guarantees full safety, routing your complaint directly to certified internal auditors and support employees.
+          </p>
+        </div>
+        <div class="flex items-center gap-4 border-t border-white/20 pt-6">
+          <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center font-bold text-white">★</div>
+          <div class="text-sm text-white font-bold">Quality Standard & Compliance Guaranteed</div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
 <!-- Contact Us Section -->
-<section id="contact" class="py-24 px-6 bg-gray-50">
-  <div class="max-w-7xl mx-auto">
-    <div class="text-center mb-16">
-      <h2 class="text-4xl font-bold text-gray-900 mb-4">Contact Us</h2>
-      <p class="text-lg text-gray-600 max-w-2xl mx-auto">
-        Have a question? We'd love to hear from you. Send us a message and we'll respond as soon as possible.
-      </p>
+<section id="contact" class="py-28 px-6 bg-gray-50/60 relative overflow-hidden">
+  <div class="max-w-7xl mx-auto relative z-10">
+    <div class="text-center mb-20 space-y-4">
+      <div class="inline-block bg-[#008269]/10 border border-[#008269]/20 text-hbl-green px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest">
+        Support Desk
+      </div>
+      <h2 class="text-4xl font-extrabold text-gray-900">Need Further Assistance?</h2>
+      <p class="text-lg text-gray-500 max-w-xl mx-auto">Get in touch with our helpdesk directly and we will provide the support you deserve.</p>
     </div>
     
-    <div class="grid lg:grid-cols-3 gap-12">
-      <!-- Contact Info -->
-      <div class="space-y-6 lg:col-span-1">
-        <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
-          <div class="text-3xl mb-4">📍</div>
-          <h4 class="text-xl font-semibold text-gray-900 mb-2">Our Office</h4>
-          <p class="text-gray-600">HBL Tower, I.I Chundrigar Road<br>Karachi, Pakistan</p>
+    <div class="grid lg:grid-cols-12 gap-16">
+      <!-- Contact Info Cards -->
+      <div class="lg:col-span-4 space-y-6">
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300">
+          <div class="w-12 h-12 bg-[#008269]/10 rounded-2xl flex items-center justify-center text-2xl mb-5">📍</div>
+          <h4 class="text-lg font-bold text-gray-900 mb-2">Corporate Office</h4>
+          <p class="text-gray-500 text-sm font-medium leading-relaxed">HBL Tower, I.I Chundrigar Road<br>Karachi, Pakistan</p>
         </div>
-        <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
-          <div class="text-3xl mb-4">📞</div>
-          <h4 class="text-xl font-semibold text-gray-900 mb-2">Call Us</h4>
-          <p class="text-gray-600">+92 21 111-111-425<br>Mon - Fri, 9am - 5pm</p>
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300">
+          <div class="w-12 h-12 bg-hbl-gold/10 rounded-2xl flex items-center justify-center text-2xl mb-5">📞</div>
+          <h4 class="text-lg font-bold text-gray-900 mb-2">Call Support</h4>
+          <p class="text-gray-500 text-sm font-medium leading-relaxed">+92 21 111-111-425<br>Monday to Friday, 9:00 AM - 5:00 PM</p>
         </div>
-        <div class="bg-white p-8 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-300">
-          <div class="text-3xl mb-4">✉️</div>
-          <h4 class="text-xl font-semibold text-gray-900 mb-2">Email Us</h4>
-          <p class="text-gray-600">support@hblcomplaints.com<br>info@hblcomplaints.com</p>
+        <div class="bg-white p-8 rounded-3xl shadow-sm border border-gray-100 hover:shadow-md transition-all duration-300">
+          <div class="w-12 h-12 bg-[#005a4b]/10 rounded-2xl flex items-center justify-center text-2xl mb-5">✉️</div>
+          <h4 class="text-lg font-bold text-gray-900 mb-2">Official Email</h4>
+          <p class="text-gray-500 text-sm font-medium leading-relaxed">support@hblcomplaints.com<br>info@hblcomplaints.com</p>
         </div>
       </div>
 
       <!-- Contact Form -->
-      <div class="lg:col-span-2">
-        <div class="bg-white p-10 rounded-2xl shadow-xl">
-          <form (submit)="submitContact($event)" class="space-y-6">
-            <div>
-              <label for="name" class="block text-sm font-medium text-gray-700 mb-2">Your Name</label>
-              <input type="text" id="name" placeholder="John Doe" required 
-                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-colors outline-none">
+      <div class="lg:col-span-8">
+        <div class="bg-white p-12 rounded-[2.5rem] shadow-xl border border-gray-100">
+          <form (submit)="submitContact($event)" class="space-y-8">
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="space-y-2">
+                <label for="name" class="block text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Your Name</label>
+                <input type="text" id="name" placeholder="e.g. Ali Khan" required minlength="3"
+                  class="w-full px-5 py-4 rounded-2xl border border-gray-200 focus:ring-2 focus:ring-[#008269]/20 focus:border-[#008269] transition-all outline-none font-medium text-gray-800 bg-gray-50/50 focus:bg-white">
+              </div>
+              <div class="space-y-2">
+                <label for="email" class="block text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Your Email</label>
+                <input type="email" id="email" placeholder="ali.khan@example.com" required 
+                  class="w-full px-5 py-4 rounded-2xl border border-gray-200 focus:ring-2 focus:ring-[#008269]/20 focus:border-[#008269] transition-all outline-none font-medium text-gray-800 bg-gray-50/50 focus:bg-white">
+              </div>
             </div>
-            <div>
-              <label for="email" class="block text-sm font-medium text-gray-700 mb-2">Your Email</label>
-              <input type="email" id="email" placeholder="john@example.com" required 
-                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-colors outline-none">
-            </div>
-            <div>
-              <label for="message" class="block text-sm font-medium text-gray-700 mb-2">Your Message</label>
+            <div class="space-y-2">
+              <label for="message" class="block text-xs font-bold text-gray-400 uppercase tracking-wider ml-1">Your Message</label>
               <textarea id="message" rows="5" placeholder="How can we help you?" required 
-                class="w-full px-4 py-3 rounded-lg border border-gray-300 focus:ring-2 focus:ring-teal-500 focus:border-teal-500 transition-colors outline-none resize-none"></textarea>
+                class="w-full px-5 py-4 rounded-2xl border border-gray-200 focus:ring-2 focus:ring-[#008269]/20 focus:border-[#008269] transition-all outline-none font-medium text-gray-800 resize-none bg-gray-50/50 focus:bg-white"></textarea>
             </div>
+            
             <button type="submit" 
-              class="w-full bg-hbl-green hover:bg-hbl-dark text-white font-semibold py-4 rounded-lg transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5">
+              class="w-full bg-gradient-premium hover:shadow-[0_10px_30px_-5px_rgba(0,130,105,0.4)] text-white font-bold py-5 rounded-2xl transition-all duration-300 transform hover:-translate-y-0.5 shadow-md flex items-center justify-center gap-3">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
               Send Message
             </button>
           </form>
@@ -174,6 +273,20 @@
 </section>
 
 <!-- Footer -->
-<footer class="bg-gray-900 text-white py-8 text-center">
-  <p class="text-gray-400">&copy; 2026 HBL Complaints Management. All rights reserved.</p>
+<footer class="bg-gray-900 text-white py-12 relative overflow-hidden border-t border-gray-800">
+  <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+    <div class="flex items-center gap-3">
+      <div class="h-8 w-8 bg-[#008269] rounded-lg flex items-center justify-center">
+        <img src="/favicon.png" class="h-5 w-5 object-contain" alt="HBL Logo">
+      </div>
+      <span class="text-xl font-bold tracking-tight text-white">HBL <span class="text-[#d4af37]">Complaints</span></span>
+    </div>
+    
+    <p class="text-gray-500 text-sm font-medium m-0">&copy; 2026 HBL Complaints Management. All rights reserved.</p>
+    
+    <div class="flex gap-6">
+      <a href="#home" class="text-gray-400 hover:text-white transition-colors text-sm font-semibold">Back to Top</a>
+    </div>
+  </div>
 </footer>
+

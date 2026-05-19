@@ -1,11 +1,12 @@
 import { Component } from '@angular/core';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 
 @Component({
   selector: 'app-signup',
-  imports: [FormsModule, CommonModule],
+  standalone: true,
+  imports: [FormsModule, CommonModule, RouterLink],
   templateUrl: './signup.html',
   styleUrl: './signup.css',
 })
@@ -28,9 +29,9 @@ export class SignupComponent {
     this.errorMessage = '';
     this.successMessage = '';
 
-    // Field Required Validation
-    if (!this.username || !this.email || !this.password || !this.fullName || !this.cnic || !this.mobile || !this.accountNumber) {
-      this.errorMessage = 'All fields are required';
+    // Field Required Validation (accountNumber is optional)
+    if (!this.username || !this.email || !this.password || !this.fullName || !this.cnic || !this.mobile) {
+      this.errorMessage = 'All required fields must be filled';
       return;
     }
 
@@ -41,10 +42,10 @@ export class SignupComponent {
       return;
     }
 
-    // CNIC Validation (13 digits, allowing dashes)
-    const cnicRegex = /^(\d{5}-\d{7}-\d{1})|(\d{13})$/;
+    // CNIC Validation (13 digits, no dashes)
+    const cnicRegex = /^\d{13}$/;
     if (!cnicRegex.test(this.cnic)) {
-      this.errorMessage = 'CNIC must be 13 digits (format: 42xxx-xxxxxxx-x or 13 digits)';
+      this.errorMessage = 'CNIC must be a single 13-digit sequence without dashes';
       return;
     }
 
@@ -55,11 +56,13 @@ export class SignupComponent {
       return;
     }
 
-    // Account Number Validation (14-20 digits)
-    const accountRegex = /^\d{14,20}$/;
-    if (!accountRegex.test(this.accountNumber)) {
-      this.errorMessage = 'Account number must be between 14 to 20 digits';
-      return;
+    // Account Number Validation (14-20 digits, optional)
+    if (this.accountNumber) {
+      const accountRegex = /^\d{14,20}$/;
+      if (!accountRegex.test(this.accountNumber)) {
+        this.errorMessage = 'Account number must be between 14 to 20 digits';
+        return;
+      }
     }
 
     try {

@@ -4,11 +4,7 @@
   <div class="sm:mx-auto sm:w-full sm:max-w-md">
     <div class="flex justify-center">
       <div class="h-24 w-24 flex items-center justify-center relative">
-        <img src="/favicon.png" class="h-full" alt="HBL Logo" [class.opacity-50]="isLoading">
-        <!-- Subtle spinner when loading -->
-        <div *ngIf="isLoading" class="absolute inset-0 flex items-center justify-center">
-          <div class="animate-spin rounded-full h-16 w-16 border-b-2 border-hbl-green"></div>
-        </div>
+        <img src="/favicon.png" class="h-full" alt="HBL Logo">
       </div>
     </div>
     <h2 class="mt-6 text-center text-3xl font-extrabold text-hbl-dark">HBL Complaints Portal</h2>
@@ -65,6 +61,7 @@
           <a href="/signup" class="w-full flex justify-center py-3 px-4 border-2 border-hbl-green rounded-xl text-sm font-bold text-hbl-green bg-white hover:bg-gray-50 focus:outline-none transition-all duration-300 text-center">
             CREATE ACCOUNT
           </a>
+          <a href="/" class="text-sm font-medium text-hbl-green hover:text-hbl-dark transition-colors mt-4 block text-center">Back to Home</a>
         </div>
       </div>
     </div>

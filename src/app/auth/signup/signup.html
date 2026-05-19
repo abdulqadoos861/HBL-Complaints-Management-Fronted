@@ -16,36 +16,36 @@
           <!-- User Info -->
           <div>
             <label class="block text-sm font-medium text-gray-700">Username</label>
-            <input type="text" [(ngModel)]="username" name="username" placeholder="Choose a unique ID" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-hbl-green focus:border-hbl-green sm:text-sm">
+            <input type="text" [(ngModel)]="username" name="username" placeholder="e.g. ali_khan99" required minlength="4" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-hbl-green focus:border-hbl-green sm:text-sm">
           </div>
           <div>
             <label class="block text-sm font-medium text-gray-700">Email Address</label>
-            <input type="email" [(ngModel)]="email" name="email" placeholder="email@example.com" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-hbl-green focus:border-hbl-green sm:text-sm">
+            <input type="email" [(ngModel)]="email" name="email" placeholder="ali.khan@example.com" required class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-hbl-green focus:border-hbl-green sm:text-sm">
           </div>
           
           <!-- Personal Info -->
           <div>
             <label class="block text-sm font-medium text-gray-700">Full Name</label>
-            <input type="text" [(ngModel)]="fullName" name="fullName" placeholder="As per CNIC" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-hbl-green focus:border-hbl-green sm:text-sm">
+            <input type="text" [(ngModel)]="fullName" name="fullName" placeholder="Ali Khan" required minlength="3" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-hbl-green focus:border-hbl-green sm:text-sm">
           </div>
           <div>
             <label class="block text-sm font-medium text-gray-700">CNIC Number</label>
-            <input type="text" [(ngModel)]="cnic" name="cnic" placeholder="42xxx-xxxxxxx-x" maxlength="15" (input)="cnic = cnic.replace(/[^0-9-]/g, '')" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-hbl-green focus:border-hbl-green sm:text-sm">
+            <input type="text" [(ngModel)]="cnic" name="cnic" placeholder="4210112345671" required maxlength="13" pattern="^\d{13}$" (input)="cnic = cnic.replace(/[^0-9]/g, '')" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-hbl-green focus:border-hbl-green sm:text-sm">
           </div>
 
           <!-- Account Info -->
           <div>
             <label class="block text-sm font-medium text-gray-700">Mobile Number</label>
-            <input type="text" [(ngModel)]="mobile" name="mobile" placeholder="03xxxxxxxxx" maxlength="11" (input)="mobile = mobile.replace(/[^0-9]/g, '')" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-hbl-green focus:border-hbl-green sm:text-sm">
+            <input type="text" [(ngModel)]="mobile" name="mobile" placeholder="03001234567" required maxlength="11" pattern="^03\d{9}$" (input)="mobile = mobile.replace(/[^0-9]/g, '')" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-hbl-green focus:border-hbl-green sm:text-sm">
           </div>
           <div>
             <label class="block text-sm font-medium text-gray-700">Account Number</label>
-            <input type="text" [(ngModel)]="accountNumber" name="accountNumber" placeholder="HBL Account #" maxlength="20" (input)="accountNumber = accountNumber.replace(/[^0-9]/g, '')" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-hbl-green focus:border-hbl-green sm:text-sm">
+            <input type="text" [(ngModel)]="accountNumber" name="accountNumber" placeholder="00012345678901" minlength="14" maxlength="20" pattern="^\d{14,20}$" (input)="accountNumber = accountNumber.replace(/[^0-9]/g, '')" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-hbl-green focus:border-hbl-green sm:text-sm">
           </div>
 
           <div class="md:col-span-2">
             <label class="block text-sm font-medium text-gray-700">Password</label>
-            <input type="password" [(ngModel)]="password" name="password" placeholder="••••••••" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-hbl-green focus:border-hbl-green sm:text-sm">
+            <input type="password" [(ngModel)]="password" name="password" placeholder="••••••••" required minlength="8" class="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-hbl-green focus:border-hbl-green sm:text-sm">
           </div>
         </div>
 
@@ -63,9 +63,12 @@
           </button>
         </div>
 
-        <div class="text-center">
-          <a href="/login" class="text-sm font-medium text-hbl-green hover:text-hbl-dark transition-colors">
+        <div class="text-center space-y-4">
+          <a href="/login" class="text-sm font-medium text-hbl-green hover:text-hbl-dark transition-colors block">
             Already have an account? Sign In
+          </a>
+          <a href="/" class="text-sm font-medium text-hbl-green hover:text-hbl-dark transition-colors block">
+            Back to Home
           </a>
         </div>
       </div>

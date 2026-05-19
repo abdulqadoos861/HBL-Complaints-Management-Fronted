@@ -28,7 +28,8 @@ export class AddProductComponent implements OnInit {
     required: false,
     placeholder: '',
     order: 0,
-    categoryName: ''
+    categories: [] as string[],
+    optionsString: ''
   };
 
   slaSteps: string[] = ['Pending', 'Verified', 'Assigned', 'In Progress', 'Closed'];
@@ -56,7 +57,11 @@ export class AddProductComponent implements OnInit {
 
   addField() {
     if (this.newField.label && this.newField.name) {
-      this.inputFields.push({ ...this.newField });
+      let optionsArray: string[] = [];
+      if (['select', 'radio', 'checkbox', 'dropdown'].includes(this.newField.type) && this.newField.optionsString) {
+        optionsArray = this.newField.optionsString.split(',').map((s: string) => s.trim()).filter((s: string) => s);
+      }
+      this.inputFields.push({ ...this.newField, options: optionsArray });
       this.newField = {
         label: '',
         name: '',
@@ -64,7 +69,8 @@ export class AddProductComponent implements OnInit {
         required: false,
         placeholder: '',
         order: this.inputFields.length,
-        categoryName: ''
+        categories: [],
+        optionsString: ''
       };
     } else {
       Swal.fire('Error', 'Label and Name are required for input fields', 'error');
@@ -136,5 +142,18 @@ export class AddProductComponent implements OnInit {
     this.categories = [];
     this.inputFields = [];
     this.slaSteps = ['Pending', 'Verified', 'Assigned', 'In Progress', 'Closed'];
+    this.newCategory = '';
+    this.newSlaStep = '';
+    this.newField = {
+      label: '',
+      name: '',
+      type: 'text',
+      required: false,
+      placeholder: '',
+      order: 0,
+      categories: [],
+      optionsString: ''
+    };
+    this.cdr.detectChanges();
   }
 }

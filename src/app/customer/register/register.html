@@ -32,19 +32,19 @@
       <div *ngIf="!customerData" class="grid grid-cols-1 md:grid-cols-2 gap-8">
         <div class="space-y-2">
           <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Full Name</label>
-          <input type="text" name="name" [(ngModel)]="complaint.name" required class="w-full px-6 py-4 bg-gray-50 border-2 border-transparent rounded-2xl focus:border-[#008269] focus:bg-white outline-none transition-all font-bold text-gray-800" placeholder="Abdul Qadoos Bhatti">
+          <input type="text" name="name" [(ngModel)]="complaint.name" required minlength="3" class="w-full px-6 py-4 bg-gray-50 border-2 border-transparent rounded-2xl focus:border-[#008269] focus:bg-white outline-none transition-all font-bold text-gray-800" placeholder="e.g. Ali Khan">
         </div>
         <div class="space-y-2">
           <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">CNIC Number</label>
-          <input type="text" name="cnic" [(ngModel)]="complaint.cnic" maxlength="15" (input)="complaint.cnic = complaint.cnic.replace(/[^0-9-]/g, '')" required class="w-full px-6 py-4 bg-gray-50 border-2 border-transparent rounded-2xl focus:border-[#008269] focus:bg-white outline-none transition-all font-bold text-gray-800" placeholder="XXXXX-XXXXXXX-X">
+          <input type="text" name="cnic" [(ngModel)]="complaint.cnic" required maxlength="13" pattern="^\d{13}$" (input)="complaint.cnic = complaint.cnic.replace(/[^0-9]/g, '')" class="w-full px-6 py-4 bg-gray-50 border-2 border-transparent rounded-2xl focus:border-[#008269] focus:bg-white outline-none transition-all font-bold text-gray-800" placeholder="4210112345671">
         </div>
         <div class="space-y-2">
           <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Mobile Number</label>
-          <input type="text" name="mobile" [(ngModel)]="complaint.mobile" maxlength="11" (input)="complaint.mobile = complaint.mobile.replace(/[^0-9]/g, '')" required class="w-full px-6 py-4 bg-gray-50 border-2 border-transparent rounded-2xl focus:border-[#008269] focus:bg-white outline-none transition-all font-bold text-gray-800" placeholder="03XXXXXXXXX">
+          <input type="text" name="mobile" [(ngModel)]="complaint.mobile" required maxlength="11" pattern="^03\d{9}$" (input)="complaint.mobile = complaint.mobile.replace(/[^0-9]/g, '')" class="w-full px-6 py-4 bg-gray-50 border-2 border-transparent rounded-2xl focus:border-[#008269] focus:bg-white outline-none transition-all font-bold text-gray-800" placeholder="03001234567">
         </div>
         <div class="space-y-2">
           <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">Email Address</label>
-          <input type="email" name="email" [(ngModel)]="complaint.email" required class="w-full px-6 py-4 bg-gray-50 border-2 border-transparent rounded-2xl focus:border-[#008269] focus:bg-white outline-none transition-all font-bold text-gray-800" placeholder="abc@gmail.com">
+          <input type="email" name="email" [(ngModel)]="complaint.email" required class="w-full px-6 py-4 bg-gray-50 border-2 border-transparent rounded-2xl focus:border-[#008269] focus:bg-white outline-none transition-all font-bold text-gray-800" placeholder="ali.khan@example.com">
         </div>
       </div>
 
@@ -79,22 +79,33 @@
           <div *ngFor="let field of getFilteredDynamicFields()" class="space-y-2" [class.md:col-span-2]="field.type?.toLowerCase() === 'textarea'">
             <label class="text-[10px] font-black text-gray-400 uppercase tracking-widest ml-1">{{ field.label || field.name }}</label>
             
-            <textarea *ngIf="field.type?.toLowerCase() === 'textarea'"
-              [name]="'df_' + field.name"
-              [(ngModel)]="dynamicData[field.name]"
-              [placeholder]="field.placeholder || ''"
-              [required]="field.required"
-              class="w-full px-6 py-4 bg-white border-2 border-transparent rounded-2xl focus:border-[#008269] outline-none transition-all font-bold text-gray-700 min-h-[100px]"
-            ></textarea>
+            <!-- Text/Number/Date Input -->
+            <input *ngIf="field.type === 'text' || field.type === 'number' || field.type === 'date'" [type]="field.type" [(ngModel)]="dynamicData[field.name]" [name]="field.name" [required]="field.required" class="w-full px-6 py-4 bg-white border-2 border-transparent rounded-2xl focus:border-[#008269] outline-none transition-all font-bold text-gray-800 shadow-sm">
+            
+            <!-- Textarea -->
+            <textarea *ngIf="field.type === 'textarea'" [(ngModel)]="dynamicData[field.name]" [name]="field.name" [required]="field.required" class="w-full px-6 py-4 bg-white border-2 border-transparent rounded-2xl focus:border-[#008269] outline-none transition-all font-bold text-gray-800 min-h-[100px] shadow-sm"></textarea>
+            
+            <!-- Dropdown -->
+            <select *ngIf="field.type === 'dropdown'" [(ngModel)]="dynamicData[field.name]" [name]="field.name" [required]="field.required" class="w-full px-6 py-4 bg-white border-2 border-transparent rounded-2xl focus:border-[#008269] outline-none transition-all font-bold text-gray-800 appearance-none shadow-sm">
+              <option value="">Select {{ field.label || field.name }}</option>
+              <option *ngFor="let opt of field.options" [value]="opt">{{ opt }}</option>
+            </select>
 
-            <input *ngIf="field.type?.toLowerCase() !== 'textarea'"
-              [type]="field.type || 'text'"
-              [name]="'df_' + field.name"
-              [(ngModel)]="dynamicData[field.name]"
-              [placeholder]="field.placeholder || ''"
-              [required]="field.required"
-              class="w-full px-6 py-4 bg-white border-2 border-transparent rounded-2xl focus:border-[#008269] outline-none transition-all font-bold text-gray-800"
-            >
+            <!-- Radio -->
+            <div *ngIf="field.type === 'radio'" class="flex gap-4">
+              <label *ngFor="let opt of field.options" class="flex items-center gap-2 cursor-pointer">
+                <input type="radio" [(ngModel)]="dynamicData[field.name]" [name]="field.name" [value]="opt" [required]="field.required" class="text-[#008269] focus:ring-[#008269] w-4 h-4">
+                <span class="text-sm font-bold text-gray-700">{{ opt }}</span>
+              </label>
+            </div>
+
+            <!-- Checkbox -->
+            <div *ngIf="field.type === 'checkbox'" class="flex flex-col gap-2">
+              <label *ngFor="let opt of field.options" class="flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" (change)="onCheckboxChange($event, field.name, opt)" [name]="field.name + '_' + opt" class="text-[#008269] rounded focus:ring-[#008269] w-4 h-4">
+                <span class="text-sm font-bold text-gray-700">{{ opt }}</span>
+              </label>
+            </div>
           </div>
         </div>
       </div>

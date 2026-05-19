@@ -1,14 +1,14 @@
-<nav class="sticky top-0 z-50 bg-[#008269] text-white px-8 py-4 shadow-[0_4px_20px_rgba(0,130,105,0.2)] border-b border-white/10">
-  <div class="max-w-[1400px] mx-auto flex justify-between items-center">
+<nav class="sticky top-0 z-50 bg-[#008269] text-white shadow-[0_4px_20px_rgba(0,130,105,0.2)] border-b border-white/10">
+  <div class="max-w-[1400px] mx-auto px-6 py-4 flex justify-between items-center">
     <!-- Brand -->
     <div class="flex items-center gap-4 cursor-pointer group" (click)="changeView('dashboard')">
       <div class="bg-white p-2 rounded-xl shadow-lg group-hover:scale-110 transition-transform">
         <img src="/favicon.png" alt="HBL Logo" class="h-8 w-8 object-contain">
       </div>
-      <span class="text-xl font-black tracking-tighter uppercase hidden md:block">Admin<span class="text-white/60 font-medium">Portal</span></span>
+      <span class="text-xl font-black tracking-tighter uppercase">Admin<span class="text-white/60 font-medium">Portal</span></span>
     </div>
     
-    <!-- Navigation Links -->
+    <!-- Navigation Links (Desktop) -->
     <div class="hidden lg:flex items-center gap-2">
       <button 
         (click)="changeView('dashboard')" 
@@ -48,22 +48,76 @@
       </button>
     </div>
 
-    <!-- Actions -->
-    <div class="flex items-center gap-6">
-      <div class="flex items-center gap-4 pr-6 border-r border-white/20">
+    <!-- Actions (Desktop & Base Toggle) -->
+    <div class="flex items-center gap-4">
+      <div class="hidden sm:flex items-center gap-4 pr-4 border-r border-white/20">
         <button (click)="goToProfile()" class="w-10 h-10 bg-white/10 rounded-xl flex items-center justify-center hover:bg-white/20 transition-all group">
           <i class="fas fa-user-circle text-xl"></i>
         </button>
-        <div class="text-right hidden sm:block">
+        <div class="text-right">
           <p class="text-[10px] font-black uppercase tracking-widest leading-none">Admin User</p>
           <p class="text-[9px] text-white/50 font-bold uppercase tracking-tighter mt-1">Super Authority</p>
         </div>
       </div>
       
-      <button (click)="logout()" class="flex items-center gap-2 px-4 py-2 rounded-xl bg-red-500/10 border border-red-500/30 font-black text-[10px] uppercase tracking-widest transition-all duration-300 hover:bg-red-500 hover:text-white hover:border-red-500 active:scale-95">
+      <button (click)="logout()" class="hidden sm:flex items-center gap-2 px-4 py-2 rounded-xl bg-red-500/10 border border-red-500/30 font-black text-[10px] uppercase tracking-widest transition-all duration-300 hover:bg-red-500 hover:text-white hover:border-red-500 active:scale-95">
         <i class="fas fa-sign-out-alt"></i>
-        <span class="hidden sm:inline">Logout</span>
+        <span>Logout</span>
+      </button>
+
+      <!-- Hamburger Menu Toggle -->
+      <button (click)="isMobileMenuOpen = !isMobileMenuOpen" class="lg:hidden text-white hover:bg-white/10 p-2 rounded-xl transition-colors focus:outline-none">
+        <i class="fas" [ngClass]="isMobileMenuOpen ? 'fa-times text-xl' : 'fa-bars text-xl'"></i>
       </button>
     </div>
+  </div>
+
+  <!-- Mobile Dropdown Drawer -->
+  <div *ngIf="isMobileMenuOpen" class="lg:hidden bg-[#006e59] border-t border-white/10 p-4 space-y-2 animate-fade-in">
+    <button 
+      (click)="changeView('dashboard')" 
+      class="w-full text-left font-black text-xs uppercase tracking-widest px-4 py-3 rounded-xl block transition-all"
+      [ngClass]="{'bg-white text-[#008269]': activeView === 'dashboard', 'text-white hover:bg-white/10': activeView !== 'dashboard'}">
+      <i class="fas fa-chart-line mr-2"></i> Dashboard
+    </button>
+    <button 
+      (click)="changeView('complaints')" 
+      class="w-full text-left font-black text-xs uppercase tracking-widest px-4 py-3 rounded-xl block transition-all"
+      [ngClass]="{'bg-white text-[#008269]': activeView === 'complaints', 'text-white hover:bg-white/10': activeView !== 'complaints'}">
+      <i class="fas fa-exclamation-circle mr-2"></i> Complaints
+    </button>
+    <button 
+      (click)="changeView('add-product')" 
+      class="w-full text-left font-black text-xs uppercase tracking-widest px-4 py-3 rounded-xl block transition-all"
+      [ngClass]="{'bg-white text-[#008269]': activeView === 'add-product', 'text-white hover:bg-white/10': activeView !== 'add-product'}">
+      <i class="fas fa-cogs mr-2"></i> Engineering
+    </button>
+    <button 
+      (click)="changeView('manage-products')" 
+      class="w-full text-left font-black text-xs uppercase tracking-widest px-4 py-3 rounded-xl block transition-all"
+      [ngClass]="{'bg-white text-[#008269]': activeView === 'manage-products', 'text-white hover:bg-white/10': activeView !== 'manage-products'}">
+      <i class="fas fa-box mr-2"></i> Products
+    </button>
+    <button 
+      (click)="changeView('add-employee')" 
+      class="w-full text-left font-black text-xs uppercase tracking-widest px-4 py-3 rounded-xl block transition-all"
+      [ngClass]="{'bg-white text-[#008269]': activeView === 'add-employee', 'text-white hover:bg-white/10': activeView !== 'add-employee'}">
+      <i class="fas fa-user-plus mr-2"></i> Onboarding
+    </button>
+    <button 
+      (click)="changeView('manage-employees')" 
+      class="w-full text-left font-black text-xs uppercase tracking-widest px-4 py-3 rounded-xl block transition-all"
+      [ngClass]="{'bg-white text-[#008269]': activeView === 'manage-employees', 'text-white hover:bg-white/10': activeView !== 'manage-employees'}">
+      <i class="fas fa-users mr-2"></i> Staff
+    </button>
+    
+    <div class="h-[1px] bg-white/15 my-2"></div>
+    
+    <button (click)="goToProfile()" class="w-full text-left font-black text-xs uppercase tracking-widest px-4 py-3 rounded-xl block text-white hover:bg-white/10 transition-all">
+      <i class="fas fa-user-circle mr-2"></i> My Profile
+    </button>
+    <button (click)="logout()" class="w-full text-left font-black text-xs uppercase tracking-widest px-4 py-3 rounded-xl block text-red-300 hover:bg-red-500/10 transition-all">
+      <i class="fas fa-sign-out-alt mr-2"></i> Logout
+    </button>
   </div>
 </nav>

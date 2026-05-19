@@ -14,11 +14,13 @@ export class NavbarComponent {
   @Output() viewChanged = new EventEmitter<'dashboard' | 'add-employee' | 'complaints' | 'manage-employees' | 'add-product' | 'manage-products'>();
   
   activeView: 'dashboard' | 'add-employee' | 'complaints' | 'manage-employees' | 'add-product' | 'manage-products' = 'dashboard';
+  isMobileMenuOpen = false;
 
   constructor(private router: Router, private http: HttpClient) {}
 
   changeView(view: 'dashboard' | 'add-employee' | 'complaints' | 'manage-employees' | 'add-product' | 'manage-products') {
     this.activeView = view;
+    this.isMobileMenuOpen = false;
     this.viewChanged.emit(view);
   }
 
